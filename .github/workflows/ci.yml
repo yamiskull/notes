@@ -48,7 +48,7 @@ jobs:
       # Пусть упавшая версия не скрывает результат другой
       fail-fast: false
       matrix:
-        python-version: ["3.13", "3.14"]
+        python-version: ["3.13", "3.14"
     steps:
       - uses: actions/checkout@v7.0.1
         with:
