@@ -97,6 +97,11 @@ class NotesTest(unittest.TestCase):
         status, _ = self.call("PUT", "/notes", b"{}")
         self.assertEqual(status, 405)
 
+    def test_seed_file(self):
+        # Читает файл из каталога data/, которого нет в git
+        seed = Path(__file__).with_name("data") / "seed.txt"
+        self.assertEqual(seed.read_text(), "seed\n")
+
 
 if __name__ == "__main__":
     unittest.main()
