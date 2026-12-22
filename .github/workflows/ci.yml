@@ -21,7 +21,7 @@ jobs:
   lint:
     runs-on: ubuntu-24.04
     # Зависшая задача не должна съедать часы: через 10 минут её остановят
-	timeout-minutes: 10
+    timeout-minutes: 10
     steps:
       # Скачать код репозитория на раннер; токен после этого не оставляем в .git/config
       - uses: actions/checkout@v7.0.1
@@ -43,7 +43,7 @@ jobs:
 
   test:
     runs-on: ubuntu-24.04
-	timeout-minutes: 10
+    timeout-minutes: 10
     strategy:
       # Пусть упавшая версия не скрывает результат другой
       fail-fast: false
