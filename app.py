@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Заметки v3: HTTP/1.1, диагностика HTTP и файловое хранилище."""
-import shutil
 import json
 import logging
 import signal
