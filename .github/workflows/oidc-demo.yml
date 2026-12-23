@@ -1,0 +1,19 @@
+name: oidc-demo
+on: push
+permissions:
+  contents: read
+  id-token: write          # разрешение запросить OIDC-токен
+jobs:
+  show:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Показать claims токена
+        run: |
+          # запрашиваем JWT у GitHub, адрес и токен запроса выдаёт runner
+          JWT=$(curl -sS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.example.com" | jq -r .value)
+          # JWT состоит из трёх частей через точку, нужна средняя (payload)
+          PAYLOAD=$(echo "$JWT" | cut -d. -f2 | tr '_-' '/+')
+          # добавляем padding base64, иначе декодер ругается
+          while [ $(( ${#PAYLOAD} % 4 )) -ne 0 ]; do PAYLOAD="$PAYLOAD="; done
+          echo "$PAYLOAD" | base64 -d | jq '{iss, sub, aud, ref, repository, workflow, exp}'
