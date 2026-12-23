@@ -6,5 +6,7 @@ permissions:
 jobs:
   hello:
     runs-on: ubuntu-24.04
+    env:
+        TITLE: ${{ github.event.pull_request.title }}
     steps:
-      - run: echo "Привет, ${{ github.event.pull_request.title }}"
+      - run: echo "Привет, $TITLE"
