@@ -71,7 +71,7 @@ jobs:
         with:
           fetch-depth: 0        # нужна история, а не один последний коммит
       - name: TruffleHog
-        uses: trufflesecurity/trufflehog@4dd8831c5f12599465d4d45c3c447b4018a34c85  # v3.97.9
+        uses: trufflesecurity/trufflehog@1b6c76a75e7c73c7b84fab503cc15fe4d3b1a821  # v3.100.2
         with:
           version: 3.97.9          # версия самого TruffleHog (тег образа без буквы v), отдельно от версии action
           # найденный секрет любого статуса блокирует PR (почему так, в теории)
