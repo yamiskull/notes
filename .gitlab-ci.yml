@@ -19,19 +19,19 @@ variables:
 
 lint:                   # имя job
   stage: lint           # этап
-  tags: [docker]
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH -- $CI_DEFAULT_BRANCH
+  tags: [docker]        # взять может только раннер с тегом docker
+  rules:                # создавать job только если подошло одно из условий
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"   # запуск из-за merge request
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH        # или push в ветку по умолчанию  
   script:               # команды: остановка на первой, вернувшей не 0
     - pip install -r requirements-dev.txt
     - make lint
 
 test:
   stage: test
-  tags: [docker]
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-    - if: $CI_COMMIT_BRANCH -- $CI_DEFAULT_BRANCH
+  tags: [docker]        # взять может только раннер с тегом docker
+  rules:                # создавать job только если подошло одно из условий
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"   # запуск из-за merge request
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH        # или push в ветку по умолчанию
   script:
     - make test
