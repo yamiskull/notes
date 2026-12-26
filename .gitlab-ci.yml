@@ -19,11 +19,19 @@ variables:
 
 lint:                   # имя job
   stage: lint           # этап
+  tags: [docker]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH -- $CI_DEFAULT_BRANCH
   script:               # команды: остановка на первой, вернувшей не 0
     - pip install -r requirements-dev.txt
     - make lint
 
 test:
   stage: test
+  tags: [docker]
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH -- $CI_DEFAULT_BRANCH
   script:
     - make test
